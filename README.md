@@ -38,11 +38,20 @@ input_file_decoded.ext
 
 ### ⚙️ Parameters
 
-- curve_name = 'secp192r1'
-- M = 5 → number of bytes grouped per block
-- N = 8 → number of appended zero bits
+- curve_name = 'secp192r1' → elliptic curve used for encoding
+- `M = 5` → number of bytes grouped per block (default value)
+- `N = 8` → number of appended zero bits (default value)
+
+The values of `M` and `N` are configurable, subject to the constraint imposed by the chosen elliptic curve size.
 
 ### 🔐 Curve Selection
 
 The default curve used in this implementation is `secp192r1`.  
 Any elliptic curve supported by ECPy can be used by changing the `curve_name` parameter, provided the chosen values of `M` and `N` satisfy the curve size constraint.
+
+## 📚 Reference
+
+This implementation is inspired by the message mapping and reverse mapping schemes described in:
+
+- Sengupta, I., & Ray, B. (2016). _Message mapping and reverse mapping in elliptic curve cryptosystem_.  
+  **Security and Communication Networks**, Wiley.
